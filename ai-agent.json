@@ -1,0 +1,12 @@
+{
+  "aiFeatures": {
+    "sentimentAnalysis": true,
+    "predictiveAnalytics": true,
+    "recommendationEngine": false
+  },
+  "trainingData": {
+    "source": "internal",
+    "format": "json",
+    "frequency": "daily"
+  }
+}

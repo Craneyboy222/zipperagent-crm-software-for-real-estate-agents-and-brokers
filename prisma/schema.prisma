@@ -1,0 +1,81 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String
+  Properties Property[]
+  Leads      Lead[]
+  Campaigns  Campaign[]
+  Newsletters Newsletter[]
+  Demos      Demo[]
+  IDXSettings IDXSettings?
+
+  @@index([email], name: "email_idx")
+}
+
+model Property {
+  id        Int     @id @default(autoincrement())
+  address   String
+  price     Float
+  realtor   User    @relation(fields: [realtor_id], references: [id])
+  realtor_id Int
+  status    String
+  Leads     Lead[]
+
+  @@index([address], name: "address_idx")
+}
+
+model Lead {
+  id          Int      @id @default(autoincrement())
+  name        String
+  contact_info String
+  property    Property @relation(fields: [property_id], references: [id])
+  property_id Int
+  status      String
+  user        User     @relation(fields: [user_id], references: [id])
+  user_id     Int
+}
+
+model Campaign {
+  id     Int    @id @default(autoincrement())
+  name   String
+  type   String
+  status String
+  user   User   @relation(fields: [user_id], references: [id])
+  user_id Int
+}
+
+model Newsletter {
+  id       Int    @id @default(autoincrement())
+  title    String
+  content  String
+  sent_date DateTime
+  user     User   @relation(fields: [user_id], references: [id])
+  user_id  Int
+}
+
+model Demo {
+  id        Int    @id @default(autoincrement())
+  user      User   @relation(fields: [user_id], references: [id])
+  user_id   Int
+  demo_date DateTime
+  status    String
+}
+
+model IDXSettings {
+  id          Int    @id @default(autoincrement())
+  user        User   @relation(fields: [user_id], references: [id])
+  user_id     Int
+  api_key     String
+  preferences String
+}
